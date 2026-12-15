@@ -486,7 +486,7 @@
     $("#expGrid").innerHTML = NEARBY.filter((x) => !x.photo).map((x) => `<div class="exp card">
       <svg viewBox="0 0 36 36" width="40" height="40" fill="currentColor" aria-hidden="true">${ICONS[x.icon] || ""}</svg>
       <h3>${esc(x.title)}</h3><p class="muted">${esc(x.text)}</p></div>`).join("");
-    $("#locationLine").textContent = `We are in ${SITE.location.charAt(0).toLowerCase() + SITE.location.slice(1)}, close to all of these.`;
+    $("#locationLine").textContent = `We are in ${SITE.location}, close to all of these.`;
 
     const hasReviews = REVIEWS.length > 0;
     $("#reviews").hidden = !hasReviews;
