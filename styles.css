@@ -411,3 +411,15 @@ input, select, textarea { font: inherit; }
   .hero-slide { transition: none; }
 }
 .hero-content { z-index: 2; }
+
+/* facilities: cards lift and the icon moves when pointed at */
+.feature { padding: 1.1rem 1.2rem; margin: -1.1rem -1.2rem; border-radius: 14px; border: 1px solid transparent; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background .35s, border-color .35s; }
+.feature-icon::before, .feature-icon svg { transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.feature h3 { transition: color .3s; }
+@media (hover: hover) {
+  .feature:hover { transform: translateY(-8px); background: #fff; border-color: rgba(201, 161, 63, .45); box-shadow: 0 18px 36px rgba(11, 35, 64, .12); }
+  .feature:hover .feature-icon::before { transform: scale(1.35) translate(6px, 6px); opacity: 1; }
+  .feature:hover .feature-icon svg { transform: rotate(-8deg) scale(1.12); }
+  .feature:hover h3 { color: var(--clay); }
+}
+@media (prefers-reduced-motion: reduce) { .feature, .feature-icon::before, .feature-icon svg { transition: none; } .feature:hover { transform: none; } }
