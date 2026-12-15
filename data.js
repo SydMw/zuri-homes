@@ -91,7 +91,7 @@ const REVIEWS = [];
 
 const FAQS = [
   { q: "How do I book?", a: "Pick your apartment and dates on this site and send the request. It opens WhatsApp with your details filled in. We confirm the dates and send you the M-Pesa payment details." },
-  { q: "Where are you?", a: "In Voi, along the Nairobi to Mombasa highway, near Java, ArtCaffe and the Total, Shell, Rubis and Be Energy petrol stations." },
+  { q: "Where are you?", a: "In Voi, along the Nairobi to Mombasa highway, near Java House and ArtCaffe." },
   { q: "Is there parking and security?", a: "Yes. All our apartments have parking and security." },
   { q: "Is there Wi-Fi?", a: "Yes, every apartment has Wi-Fi." },
   { q: "How far is the SGR station and Tsavo?", a: "The Voi SGR station and Tsavo National Park are both nearby. Ask us on WhatsApp and we can help you plan your trip." },
