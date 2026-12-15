@@ -478,8 +478,21 @@
 
     $("#faqList").innerHTML = FAQS.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
 
-    $("#contactPhone").innerHTML = `<a href="tel:+${SITE.whatsapp}">${esc(SITE.phoneDisplay)}</a>`;
-    $("#contactEmail").innerHTML = `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`;
+    // tel: and mailto: links do nothing on most computers, so phones get the
+    // native apps and computers get WhatsApp Web and Gmail in a new tab.
+    const touch = window.matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE.email)}&su=${encodeURIComponent("Booking enquiry")}`;
+    $("#contactPhone").innerHTML = `<span class="contact-value">${esc(SITE.phoneDisplay)}</span>
+      <span class="contact-actions">
+        ${touch ? `<a class="mini-btn" href="tel:+${SITE.whatsapp}">Call</a>` : ""}
+        <a class="mini-btn" href="${waLink(`Hello ${SITE.name}, I have a question about staying in Voi.`)}" target="_blank" rel="noopener">WhatsApp</a>
+        <button type="button" class="mini-btn" data-copy="${esc(SITE.phoneDisplay)}">Copy number</button>
+      </span>`;
+    $("#contactEmail").innerHTML = `<span class="contact-value">${esc(SITE.email)}</span>
+      <span class="contact-actions">
+        <a class="mini-btn" href="${touch ? `mailto:${esc(SITE.email)}?subject=${encodeURIComponent("Booking enquiry")}` : esc(gmail)}" ${touch ? "" : 'target="_blank" rel="noopener"'}>Send email</a>
+        <button type="button" class="mini-btn" data-copy="${esc(SITE.email)}">Copy email</button>
+      </span>`;
     const socials = [
       { name: "TikTok", url: SITE.tiktok, icon: '<path d="M16 3c.3 2.4 1.9 4 4.3 4.2v3.4c-1.6 0-3-.5-4.3-1.3v6.4A6.3 6.3 0 1 1 9.7 9.4v3.5a2.9 2.9 0 1 0 2.8 2.9V3H16z"/>' },
       { name: "Facebook", url: SITE.facebook, icon: '<path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/>' },
@@ -543,6 +556,14 @@
     $("#navLinks").addEventListener("click", (e) => { if (e.target.tagName === "A") $("#navLinks").classList.remove("open"); });
 
     document.addEventListener("click", (e) => {
+      const copy = e.target.closest("[data-copy]");
+      if (copy) {
+        const text = copy.dataset.copy;
+        const done = () => toast(`Copied ${text}`);
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => toast(text));
+        else toast(text);
+        return;
+      }
       const save = e.target.closest("[data-save]");
       if (save) { e.stopPropagation(); toggleSaved(save.dataset.save); return; }
       if (e.target.id === "clearSearch") {

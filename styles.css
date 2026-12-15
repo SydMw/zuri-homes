@@ -140,6 +140,10 @@ input, select, textarea { font: inherit; }
 .contact-list { list-style: none; padding: 0; margin: 1.5rem 0; }
 .contact-list li { display: flex; flex-direction: column; padding: .7rem 0; border-bottom: 1px solid var(--line); }
 .contact-list strong { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.contact-value { font-weight: 600; font-size: 1.02rem; color: var(--navy); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .45rem; }
+.mini-btn { display: inline-flex; align-items: center; border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 999px; padding: .3em .9em; font-size: .84rem; font-weight: 600; text-decoration: none; }
+.mini-btn:hover { background: var(--navy); color: #fff; }
 .my-requests ul { list-style: none; padding: 0; margin: 0; }
 .my-requests li { padding: .6rem 0; border-bottom: 1px dashed var(--line); }
 
