@@ -423,3 +423,17 @@ input, select, textarea { font: inherit; }
   .feature:hover h3 { color: var(--clay); }
 }
 @media (prefers-reduced-motion: reduce) { .feature, .feature-icon::before, .feature-icon svg { transition: none; } .feature:hover { transform: none; } }
+
+/* apartment cards: lift, gold edge, photo zoom and arrow slide when pointed at */
+.listing { border: 1px solid transparent; transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, border-color .4s; }
+.listing-img img, .listing-img svg { transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+.listing-body h3, .view-link { transition: color .3s, transform .35s cubic-bezier(.2,.8,.2,1); }
+.view-link { display: inline-block; }
+@media (hover: hover) {
+  .listing:hover { transform: translateY(-10px); border-color: rgba(201, 161, 63, .55); box-shadow: 0 24px 48px rgba(11, 35, 64, .18); }
+  .listing:hover .listing-img img, .listing:hover .listing-img svg { transform: scale(1.08); }
+  .listing:hover h3 { color: var(--clay); }
+  .listing:hover .view-link { transform: translateX(6px); }
+}
+.listing:focus-visible { border-color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .listing, .listing-img img, .view-link { transition: none; } .listing:hover { transform: none; } .listing:hover .listing-img img { transform: none; } }
