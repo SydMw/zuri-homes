@@ -25,8 +25,8 @@ const SITE = {
 };
 
 // PLACEHOLDER: prices and guest numbers are guesses until the owner confirms them.
-// Two bedroom photos are the owner's own; studio and one bedroom photos were
-// cut from the flyer and matched to units by guess.
+// Studio and two bedroom photos are the owner's own; one bedroom photos were
+// cut from the flyer and matched to the unit by guess.
 const LISTINGS = [
   {
     id: "studio",
@@ -34,9 +34,9 @@ const LISTINGS = [
     type: "Studio",
     guests: 2, bedrooms: 0, beds: 1, baths: 1,
     price: 3500, cleaningFee: 0, minNights: 1,
-    amenities: ["Wi-Fi", "Security", "Parking", "Kitchen", "Outdoor sitting area"],
-    description: "A cozy studio with a soft bed, warm lights and its own kitchen corner. A good fit for one or two people passing through Voi or staying a few days for work.",
-    photos: ["photos/bed-red.jpg", "photos/kitchen.jpg", "photos/outdoor.jpg"],
+    amenities: ["Wi-Fi", "Security", "Parking", "TV", "Work desk", "Sofa", "Water dispenser"],
+    description: "A bright, cozy studio with a double bed, a work desk and a TV corner with a sofa. Big windows let in plenty of light. A good fit for one or two people passing through Voi or staying a few days for work.",
+    photos: ["photos/studio-bed.jpg", "photos/studio-tv-window.jpg", "photos/studio-desk.jpg", "photos/studio-sitting.jpg"],
     booked: [],
   },
   {
