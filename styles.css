@@ -448,3 +448,15 @@ input, select, textarea { font: inherit; }
   .attraction:hover .attraction-card h3 { color: var(--clay); }
 }
 @media (prefers-reduced-motion: reduce) { .attraction img, .attraction-card { transition: none; } .attraction:hover img, .attraction:hover .attraction-card { transform: none; } }
+
+/* faq: question slides and gets a gold edge when pointed at */
+.faq details { border-left: 4px solid transparent; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
+.faq summary { transition: color .3s; }
+.faq summary::after { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.faq details[open] { border-left-color: var(--gold); }
+@media (hover: hover) {
+  .faq details:hover { transform: translateX(8px); border-left-color: var(--gold); box-shadow: 0 12px 28px rgba(11, 35, 64, .1); }
+  .faq details:hover summary { color: var(--clay); }
+  .faq details:hover summary::after { transform: rotate(90deg) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) { .faq details, .faq summary::after { transition: none; } .faq details:hover { transform: none; } }
