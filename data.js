@@ -83,7 +83,7 @@ const NEARBY = [
   { title: "Voi SGR station", label: "Getting here", text: "The Madaraka Express stops at Voi on its way between Nairobi and Mombasa, and the station is a short ride from our apartments. Send us your train time on WhatsApp and we will help you plan your arrival.", icon: "train", photo: "photos/sgr-train.jpg" },
   { title: "Tsavo East National Park", text: "The Voi Gate is close by, so you can start game drives early.", icon: "elephant" },
   { title: "Tsavo West National Park", text: "Within reach for a day trip from Voi.", icon: "mountain" },
-  { title: "Java and ArtCaffe", text: "Coffee and meals a short walk or drive away.", icon: "coffee" },
+  { title: "Java House and ArtCaffe", label: "Eat and drink", text: "Breakfast, coffee and full meals at Java House and ArtCaffe, a short walk or drive from our apartments along the highway. Handy for a morning coffee before you set off.", icon: "coffee", photo: "photos/java-house.jpg" },
   { title: "Fuel stations", text: "Total, Shell, Rubis and Be Energy are all nearby on the highway.", icon: "fuel" },
 ];
 
