@@ -164,8 +164,8 @@
         <div class="listing-body">
           <h3>${esc(l.name)}</h3>
           <p class="small">${roomsLine(l)}</p>
-          <p class="muted small">${l.amenities.slice(0, 4).map(esc).join(" · ")}</p>
-          <p class="price">${priceLine}</p>
+          <p class="amen-line">${l.amenities.map(esc).join('<span class="sep">|</span>')}</p>
+          <div class="card-foot"><p class="price">${priceLine}</p><span class="view-link">View and book &#8594;</span></div>
         </div>
       </article>`;
     }).join("");
@@ -457,7 +457,24 @@
     fuel: `<rect x="6" y="5" width="15" height="26" rx="2"/><rect x="9" y="8" width="9" height="7" rx="1" fill="#fff"/><path d="M21 12l5 4v11a2 2 0 0 0 4 0V14l-4-4" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
   };
 
+  const FEATURE_ICONS = {
+    pin: '<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>',
+    car: '<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11v7h-2v-2H7v2H5zm2.2-1h9.6l-1-3H8.2zM7.5 14a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm9 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z"/>',
+    wifi: '<path d="M12 18.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM6.3 14.6l1.5 1.5a6 6 0 0 1 8.4 0l1.5-1.5a8 8 0 0 0-11.4 0zM2.8 11.1l1.5 1.5a11 11 0 0 1 15.4 0l1.5-1.5a13 13 0 0 0-18.4 0z"/>',
+    shield: '<path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm-1 13.2l6-6-1.4-1.4-4.6 4.6-2.1-2.1L7.5 11.7z"/>',
+    sofa: '<path d="M4 10a2 2 0 0 1 2 2v2h12v-2a2 2 0 1 1 4 0v6h-2v2h-2v-2H6v2H4v-2H2v-6a2 2 0 0 1 2-2zm2-5h12a2 2 0 0 1 2 2v1.3A3.5 3.5 0 0 0 16.5 12H7.5A3.5 3.5 0 0 0 4 8.3V7a2 2 0 0 1 2-2z"/>',
+    chat: '<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 7a1.2 1.2 0 1 0 0-2.4A1.2 1.2 0 0 0 8 11zm4 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4zm4 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z"/>',
+  };
+  const WA_ICON = '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-3.6-.9-3-1.2-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .8-.1 1.5z"/>';
+
   function renderStatic() {
+    $("#heroBg").style.backgroundImage = `url("${SITE.heroImage}")`;
+    $("#featureGrid").innerHTML = FEATURES.map((f) => `<div class="feature">
+      <span class="feature-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">${FEATURE_ICONS[f.icon] || ""}</svg></span>
+      <div><h3>${esc(f.title)}</h3><p class="muted">${esc(f.text)}</p></div></div>`).join("");
+    $("#footAddress").textContent = SITE.location;
+    $("#footPhone").innerHTML = `<a href="${waLink(`Hello ${SITE.name}, I have a question about staying in Voi.`)}" target="_blank" rel="noopener">${esc(SITE.phoneDisplay)}</a>`;
+    $("#footEmail").innerHTML = `<button type="button" class="link-plain" data-copy="${esc(SITE.email)}" title="Copy email">${esc(SITE.email)}</button>`;
     $("#expGrid").innerHTML = NEARBY.map((x) => `<div class="exp card">
       <svg viewBox="0 0 36 36" width="40" height="40" fill="currentColor" aria-hidden="true">${ICONS[x.icon] || ""}</svg>
       <h3>${esc(x.title)}</h3><p class="muted">${esc(x.text)}</p></div>`).join("");
@@ -502,6 +519,10 @@
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${x.icon}</svg>
         <span>${x.name} <b>@${esc(SITE.socialHandle)}</b></span></a>`).join("");
     });
+    $("#sideSocial").innerHTML = [
+      { name: "WhatsApp", url: waLink(`Hello ${SITE.name}, I have a question about staying in Voi.`), icon: WA_ICON, cls: "wa" },
+      ...socials,
+    ].map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener" class="${x.cls || ""}" aria-label="${x.name}" title="${x.name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${x.icon}</svg></a>`).join("");
     $("#contactLocation").textContent = SITE.location;
     $("#waFloat").href = waLink(`Hello ${SITE.name}, I have a question about staying in Voi.`);
     $("#year").textContent = new Date().getFullYear();
@@ -645,7 +666,11 @@
     });
 
     // header shadow
-    window.addEventListener("scroll", () => $(".nav").classList.toggle("scrolled", window.scrollY > 10), { passive: true });
+    window.addEventListener("scroll", () => {
+      $(".nav").classList.toggle("scrolled", window.scrollY > 10);
+      $("#toTop").hidden = window.scrollY < 600;
+    }, { passive: true });
+    $("#toTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
   // ---------- start ----------

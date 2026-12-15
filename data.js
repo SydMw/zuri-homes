@@ -15,6 +15,7 @@ const SITE = {
   tiktok: "https://www.tiktok.com/@zurihomesbnb",
   facebook: "https://www.facebook.com/zurihomesbnb",
   location: "Voi, along the Nairobi to Mombasa highway",
+  heroImage: "photos/2br-bedroom-main.jpg", // big photo at the top of the page
   // false: hide every price and ask guests to get a quote on WhatsApp.
   // Set to true once the real prices below are confirmed.
   showPrices: false,
@@ -66,6 +67,16 @@ const LISTINGS = [
 // Paid add-ons shown on the booking form. Leave empty to hide that part.
 // Example: { id: "sgr", name: "Pickup from Voi SGR station", price: 800, unit: "trip", per: "trip" }
 const EXTRAS = [];
+
+// "Facilities and service" grid. icon: pin, car, wifi, shield, sofa, chat
+const FEATURES = [
+  { title: "Prime location", text: "On the Nairobi to Mombasa highway, a short trip from the Voi SGR station, Tsavo East and Tsavo West.", icon: "pin" },
+  { title: "Parking", text: "Parking is available, so you can arrive by car without worrying where to leave it.", icon: "car" },
+  { title: "Free Wi-Fi", text: "Stay connected for work, video calls and streaming in every apartment.", icon: "wifi" },
+  { title: "Security", text: "The apartments have security, so you can rest easy during your stay.", icon: "shield" },
+  { title: "Fully furnished", text: "Soft beds, a comfortable sitting area and a TV, ready for you when you arrive.", icon: "sofa" },
+  { title: "Easy booking", text: "Pick your dates on this site and confirm with us on WhatsApp in a few minutes.", icon: "chat" },
+];
 
 const NEARBY = [
   { title: "Voi SGR station", text: "Easy to reach if you are coming in on the Madaraka Express.", icon: "train" },
