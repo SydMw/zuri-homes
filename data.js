@@ -1,0 +1,88 @@
+// ------------------------------------------------------------
+// Everything a business owner needs to change lives in this file.
+// Prices are in Kenya shillings (KES) per night.
+// "booked" holds nights that are already taken (YYYY-MM-DD).
+// List each night the guest sleeps there, not the checkout day.
+// ------------------------------------------------------------
+
+const SITE = {
+  name: "Zuri Homes",
+  tagline: "Home of comfort and peace",
+  whatsapp: "254142077333", // 0142 077 333 in international form, no + or spaces
+  phoneDisplay: "0142 077 333",
+  email: "zurihomesbnb26@gmail.com",
+  socialHandle: "zurihomesbnb", // same name on TikTok and Facebook
+  tiktok: "https://www.tiktok.com/@zurihomesbnb",
+  facebook: "https://www.facebook.com/zurihomesbnb",
+  location: "Voi, along the Nairobi to Mombasa highway",
+  // false: hide every price and ask guests to get a quote on WhatsApp.
+  // Set to true once the real prices below are confirmed.
+  showPrices: false,
+  usdRate: 129, // 1 USD in KES, used by the currency switch
+  depositPercent: 50, // PLACEHOLDER: confirm with the owner
+  checkInTime: "2:00 pm", // PLACEHOLDER: confirm with the owner
+  checkOutTime: "10:30 am", // PLACEHOLDER: confirm with the owner
+};
+
+// PLACEHOLDER: prices and guest numbers are guesses until the owner confirms them.
+// Two bedroom photos are the owner's own; studio and one bedroom photos were
+// cut from the flyer and matched to units by guess.
+const LISTINGS = [
+  {
+    id: "studio",
+    name: "Studio Apartment",
+    type: "Studio",
+    guests: 2, bedrooms: 0, beds: 1, baths: 1,
+    price: 3500, cleaningFee: 0, minNights: 1,
+    amenities: ["Wi-Fi", "Security", "Parking", "Kitchen", "Outdoor sitting area"],
+    description: "A cozy studio with a soft bed, warm lights and its own kitchen corner. A good fit for one or two people passing through Voi or staying a few days for work.",
+    photos: ["photos/bed-red.jpg", "photos/kitchen.jpg", "photos/outdoor.jpg"],
+    booked: [],
+  },
+  {
+    id: "one-bedroom",
+    name: "One Bedroom Apartment",
+    type: "One bedroom",
+    guests: 2, bedrooms: 1, beds: 1, baths: 1,
+    price: 5000, cleaningFee: 0, minNights: 1,
+    amenities: ["Wi-Fi", "Security", "Parking", "Kitchen", "TV", "Sitting room"],
+    description: "A one-bedroom apartment with a comfortable sitting room and a separate bedroom. Soft beds, warm lights and comfy spots to sit back and unwind.",
+    photos: ["photos/living-green.jpg", "photos/kitchen.jpg"],
+    booked: [],
+  },
+  {
+    id: "two-bedroom",
+    name: "Two Bedroom Apartment",
+    type: "Two bedroom",
+    guests: 4, bedrooms: 2, beds: 2, baths: null,
+    price: 8000, cleaningFee: 0, minNights: 1,
+    amenities: ["Wi-Fi", "Security", "Parking", "Kitchen", "Toaster and kettle", "TV", "Sitting room", "Ceiling fans"],
+    description: "Two bedrooms with soft beds, ceiling fans and big windows looking out to the hills, plus a sitting room and a kitchen with the basics ready for you. Room for a family or a small group.",
+    photos: ["photos/2br-bedroom-main.jpg", "photos/2br-bedroom-second.jpg", "photos/living-grey.jpg", "photos/2br-sitting-room.jpg", "photos/2br-kitchen.jpg", "photos/2br-wall-art.jpg"],
+    booked: [],
+  },
+];
+
+// Paid add-ons shown on the booking form. Leave empty to hide that part.
+// Example: { id: "sgr", name: "Pickup from Voi SGR station", price: 800, unit: "trip", per: "trip" }
+const EXTRAS = [];
+
+const NEARBY = [
+  { title: "Voi SGR station", text: "Easy to reach if you are coming in on the Madaraka Express.", icon: "train" },
+  { title: "Tsavo East National Park", text: "The Voi Gate is close by, so you can start game drives early.", icon: "elephant" },
+  { title: "Tsavo West National Park", text: "Within reach for a day trip from Voi.", icon: "mountain" },
+  { title: "Java and ArtCaffe", text: "Coffee and meals a short walk or drive away.", icon: "coffee" },
+  { title: "Fuel stations", text: "Total, Shell, Rubis and Be Energy are all nearby on the highway.", icon: "fuel" },
+];
+
+// Real guest reviews only. The reviews section stays hidden while this is empty.
+// Example: { name: "Wanjiru K.", from: "Nairobi", stay: "One Bedroom Apartment", rating: 5, text: "..." }
+const REVIEWS = [];
+
+const FAQS = [
+  { q: "How do I book?", a: "Pick your apartment and dates on this site and send the request. It opens WhatsApp with your details filled in. We confirm the dates and send you the M-Pesa payment details." },
+  { q: "Where are you?", a: "In Voi, along the Nairobi to Mombasa highway, near Java, ArtCaffe and the Total, Shell, Rubis and Be Energy petrol stations." },
+  { q: "Is there parking and security?", a: "Yes. All our apartments have parking and security." },
+  { q: "Is there Wi-Fi?", a: "Yes, every apartment has Wi-Fi." },
+  { q: "How far is the SGR station and Tsavo?", a: "The Voi SGR station and Tsavo East and Tsavo West national parks are all nearby. Ask us on WhatsApp and we can help you plan your trip." },
+];
