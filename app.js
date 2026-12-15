@@ -475,7 +475,15 @@
     $("#footAddress").textContent = SITE.location;
     $("#footPhone").innerHTML = `<a href="${waLink(`Hello ${SITE.name}, I have a question about staying in Voi.`)}" target="_blank" rel="noopener">${esc(SITE.phoneDisplay)}</a>`;
     $("#footEmail").innerHTML = `<button type="button" class="link-plain" data-copy="${esc(SITE.email)}" title="Copy email">${esc(SITE.email)}</button>`;
-    $("#expGrid").innerHTML = NEARBY.map((x) => `<div class="exp card">
+    $("#attractions").innerHTML = NEARBY.filter((x) => x.photo).map((x, i) => `<article class="attraction ${i % 2 ? "flip" : ""}">
+      <img src="${esc(x.photo)}" alt="${esc(x.title)}" loading="lazy">
+      <div class="attraction-card">
+        <p class="eyebrow">${esc(x.label || "Nearby")}</p>
+        <h3>${esc(x.title)}</h3>
+        <p class="muted">${esc(x.text)}</p>
+      </div>
+    </article>`).join("");
+    $("#expGrid").innerHTML = NEARBY.filter((x) => !x.photo).map((x) => `<div class="exp card">
       <svg viewBox="0 0 36 36" width="40" height="40" fill="currentColor" aria-hidden="true">${ICONS[x.icon] || ""}</svg>
       <h3>${esc(x.title)}</h3><p class="muted">${esc(x.text)}</p></div>`).join("");
     $("#locationLine").textContent = `We are in ${SITE.location.charAt(0).toLowerCase() + SITE.location.slice(1)}, close to all of these.`;

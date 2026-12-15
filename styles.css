@@ -378,3 +378,18 @@ input, select, textarea { font: inherit; }
   .footer-cols { grid-template-columns: 1fr 1fr; }
   .to-top { right: 28px; bottom: 90px; }
 }
+
+/* nearby photo panels, card overlapping the photo */
+.attraction { position: relative; display: flex; align-items: center; margin: 0 auto 2.5rem; max-width: 1000px; }
+.attraction img { width: 66%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow); }
+.attraction-card { position: relative; width: 44%; margin-left: -10%; background: #fff; border-radius: 16px; padding: 2rem 2.2rem; box-shadow: 0 18px 44px rgba(11, 35, 64, .14); border-top: 4px solid var(--gold); }
+.attraction-card h3 { font-family: Cinzel, serif; font-size: 1.6rem; color: var(--navy); margin: .1rem 0 .7rem; }
+.attraction-card p:last-child { margin: 0; }
+.attraction.flip { flex-direction: row-reverse; }
+.attraction.flip .attraction-card { margin-left: 0; margin-right: -10%; }
+@media (max-width: 760px) {
+  .attraction, .attraction.flip { flex-direction: column; }
+  .attraction img { width: 100%; }
+  .attraction-card, .attraction.flip .attraction-card { width: 92%; margin: -2.5rem 0 0; padding: 1.4rem 1.4rem; }
+  .attraction-card h3 { font-size: 1.3rem; }
+}

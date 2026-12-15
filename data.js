@@ -78,8 +78,9 @@ const FEATURES = [
   { title: "Easy booking", text: "Pick your dates on this site and confirm with us on WhatsApp in a few minutes.", icon: "chat" },
 ];
 
+// Items with a photo get a large photo panel; the rest show as icon cards.
 const NEARBY = [
-  { title: "Voi SGR station", text: "Easy to reach if you are coming in on the Madaraka Express.", icon: "train" },
+  { title: "Voi SGR station", label: "Getting here", text: "The Madaraka Express stops at Voi on its way between Nairobi and Mombasa, and the station is a short ride from our apartments. Send us your train time on WhatsApp and we will help you plan your arrival.", icon: "train", photo: "photos/sgr-train.jpg" },
   { title: "Tsavo East National Park", text: "The Voi Gate is close by, so you can start game drives early.", icon: "elephant" },
   { title: "Tsavo West National Park", text: "Within reach for a day trip from Voi.", icon: "mountain" },
   { title: "Java and ArtCaffe", text: "Coffee and meals a short walk or drive away.", icon: "coffee" },
