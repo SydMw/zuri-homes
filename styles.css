@@ -437,3 +437,14 @@ input, select, textarea { font: inherit; }
 }
 .listing:focus-visible { border-color: var(--gold); }
 @media (prefers-reduced-motion: reduce) { .listing, .listing-img img, .view-link { transition: none; } .listing:hover { transform: none; } .listing:hover .listing-img img { transform: none; } }
+
+/* nearby panels: photo grows, card lifts and slides over it when pointed at */
+.attraction img, .attraction-card { transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s, filter .55s; }
+.attraction-card h3 { transition: color .3s; }
+@media (hover: hover) {
+  .attraction:hover img { transform: scale(1.03); box-shadow: 0 26px 50px rgba(11, 35, 64, .22); filter: saturate(1.12); }
+  .attraction:hover .attraction-card { transform: translate(-14px, -12px); box-shadow: 0 30px 60px rgba(11, 35, 64, .22); }
+  .attraction.flip:hover .attraction-card { transform: translate(14px, -12px); }
+  .attraction:hover .attraction-card h3 { color: var(--clay); }
+}
+@media (prefers-reduced-motion: reduce) { .attraction img, .attraction-card { transition: none; } .attraction:hover img, .attraction:hover .attraction-card { transform: none; } }
