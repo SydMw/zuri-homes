@@ -393,3 +393,6 @@ input, select, textarea { font: inherit; }
   .attraction-card, .attraction.flip .attraction-card { width: 92%; margin: -2.5rem 0 0; padding: 1.4rem 1.4rem; }
   .attraction-card h3 { font-size: 1.3rem; }
 }
+
+/* keep the remaining small cards the same width as the photo panels */
+#nearby .exp-grid { max-width: 1000px; margin: 0 auto; }

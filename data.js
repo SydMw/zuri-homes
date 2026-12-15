@@ -70,7 +70,7 @@ const EXTRAS = [];
 
 // "Facilities and service" grid. icon: pin, car, wifi, shield, sofa, chat
 const FEATURES = [
-  { title: "Prime location", text: "On the Nairobi to Mombasa highway, a short trip from the Voi SGR station, Tsavo East and Tsavo West.", icon: "pin" },
+  { title: "Prime location", text: "On the Nairobi to Mombasa highway, a short trip from the Voi SGR station and Tsavo National Park.", icon: "pin" },
   { title: "Parking", text: "Parking is available, so you can arrive by car without worrying where to leave it.", icon: "car" },
   { title: "Free Wi-Fi", text: "Stay connected for work, video calls and streaming in every apartment.", icon: "wifi" },
   { title: "Security", text: "The apartments have security, so you can rest easy during your stay.", icon: "shield" },
@@ -81,8 +81,7 @@ const FEATURES = [
 // Items with a photo get a large photo panel; the rest show as icon cards.
 const NEARBY = [
   { title: "Voi SGR station", label: "Getting here", text: "The Madaraka Express stops at Voi on its way between Nairobi and Mombasa, and the station is a short ride from our apartments. Send us your train time on WhatsApp and we will help you plan your arrival.", icon: "train", photo: "photos/sgr-train.jpg" },
-  { title: "Tsavo East National Park", text: "The Voi Gate is close by, so you can start game drives early.", icon: "elephant" },
-  { title: "Tsavo West National Park", text: "Within reach for a day trip from Voi.", icon: "mountain" },
+  { title: "Tsavo National Park", label: "Safari", text: "Home of Kenya's famous red elephants. The park gate at Voi is close by, so you can head out early for a game drive and be back in time for dinner.", icon: "elephant", photo: "photos/tsavo-elephant.jpg" },
   { title: "Java House and ArtCaffe", label: "Eat and drink", text: "Breakfast, coffee and full meals at Java House and ArtCaffe, a short walk or drive from our apartments along the highway. Handy for a morning coffee before you set off.", icon: "coffee", photo: "photos/java-house.jpg" },
   { title: "Fuel stations", text: "Total, Shell, Rubis and Be Energy are all nearby on the highway.", icon: "fuel" },
 ];
@@ -96,5 +95,5 @@ const FAQS = [
   { q: "Where are you?", a: "In Voi, along the Nairobi to Mombasa highway, near Java, ArtCaffe and the Total, Shell, Rubis and Be Energy petrol stations." },
   { q: "Is there parking and security?", a: "Yes. All our apartments have parking and security." },
   { q: "Is there Wi-Fi?", a: "Yes, every apartment has Wi-Fi." },
-  { q: "How far is the SGR station and Tsavo?", a: "The Voi SGR station and Tsavo East and Tsavo West national parks are all nearby. Ask us on WhatsApp and we can help you plan your trip." },
+  { q: "How far is the SGR station and Tsavo?", a: "The Voi SGR station and Tsavo National Park are both nearby. Ask us on WhatsApp and we can help you plan your trip." },
 ];
