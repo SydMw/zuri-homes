@@ -15,10 +15,10 @@ const SITE = {
   tiktok: "https://www.tiktok.com/@zurihomesbnb",
   facebook: "https://www.facebook.com/zurihomesbnb",
   location: "Voi, along the Nairobi to Mombasa highway",
-  // Photos that fade and slowly zoom behind the heading at the top of the page.
+  // Apartment photos that fade and slowly zoom behind the heading at the top of the page.
+  // Keep nearby places (SGR, Tsavo, Java) out of this list.
   heroImages: [
     "photos/2br-bedroom-main.jpg",
-    "photos/tsavo-elephant.jpg",
     "photos/studio-bed.jpg",
     "photos/2br-sitting-room.jpg",
     "photos/studio-tv-window.jpg",
