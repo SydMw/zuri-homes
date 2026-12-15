@@ -467,8 +467,31 @@
   };
   const WA_ICON = '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-3.6-.9-3-1.2-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .8-.1 1.5z"/>';
 
+  // ---------- top-of-page slideshow ----------
+  function startHeroSlides() {
+    const imgs = SITE.heroImages && SITE.heroImages.length ? SITE.heroImages : [SITE.heroImage].filter(Boolean);
+    const bg = $("#heroBg"), dots = $("#heroDots");
+    bg.innerHTML = imgs.map((src, i) => `<div class="hero-slide${i === 0 ? " on" : ""}" style="background-image:url('${esc(src)}')"></div>`).join("");
+    if (imgs.length < 2) { dots.hidden = true; return; }
+    dots.innerHTML = imgs.map((_, i) => `<button type="button" class="${i === 0 ? "on" : ""}" data-slide="${i}" aria-label="Show photo ${i + 1}"></button>`).join("");
+    const slides = $$(".hero-slide", bg), dotBtns = $$("button", dots);
+    let cur = 0, timer;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = (n) => {
+      slides[cur].classList.toggle("on", false); dotBtns[cur].classList.toggle("on", false);
+      cur = (n + slides.length) % slides.length;
+      // restart the slow zoom on the photo coming in
+      slides[cur].style.animation = "none"; void slides[cur].offsetWidth; slides[cur].style.animation = "";
+      slides[cur].classList.toggle("on", true); dotBtns[cur].classList.toggle("on", true);
+    };
+    const play = () => { clearInterval(timer); if (!still) timer = setInterval(() => show(cur + 1), (SITE.heroSeconds || 6) * 1000); };
+    dots.addEventListener("click", (e) => { const b = e.target.closest("[data-slide]"); if (b) { show(Number(b.dataset.slide)); play(); } });
+    document.addEventListener("visibilitychange", () => (document.hidden ? clearInterval(timer) : play()));
+    play();
+  }
+
   function renderStatic() {
-    $("#heroBg").style.backgroundImage = `url("${SITE.heroImage}")`;
+    startHeroSlides();
     $("#featureGrid").innerHTML = FEATURES.map((f) => `<div class="feature">
       <span class="feature-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">${FEATURE_ICONS[f.icon] || ""}</svg></span>
       <div><h3>${esc(f.title)}</h3><p class="muted">${esc(f.text)}</p></div></div>`).join("");

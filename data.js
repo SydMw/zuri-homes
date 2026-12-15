@@ -15,7 +15,16 @@ const SITE = {
   tiktok: "https://www.tiktok.com/@zurihomesbnb",
   facebook: "https://www.facebook.com/zurihomesbnb",
   location: "Voi, along the Nairobi to Mombasa highway",
-  heroImage: "photos/2br-bedroom-main.jpg", // big photo at the top of the page
+  // Photos that fade and slowly zoom behind the heading at the top of the page.
+  heroImages: [
+    "photos/2br-bedroom-main.jpg",
+    "photos/tsavo-elephant.jpg",
+    "photos/studio-bed.jpg",
+    "photos/2br-sitting-room.jpg",
+    "photos/studio-tv-window.jpg",
+    "photos/2br-bedroom-second.jpg",
+  ],
+  heroSeconds: 6, // how long each photo shows
   // false: hide every price and ask guests to get a quote on WhatsApp.
   // Set to true once the real prices below are confirmed.
   showPrices: false,
