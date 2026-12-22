@@ -569,7 +569,7 @@
     $("#sideSocial").innerHTML = [
       { name: "WhatsApp", url: waLink(`Hello ${SITE.name}, I have a question about staying in Voi.`), icon: WA_ICON, cls: "wa" },
       ...socials,
-    ].map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener" class="${x.cls || ""}" aria-label="${x.name}" title="${x.name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${x.icon}</svg></a>`).join("");
+    ].map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener" class="${x.cls || ""}" aria-label="${x.name}" data-label="${x.name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${x.icon}</svg></a>`).join("");
     $("#contactLocation").textContent = SITE.location;
     $("#waFloat").href = waLink(`Hello ${SITE.name}, I have a question about staying in Voi.`);
     $("#year").textContent = new Date().getFullYear();

@@ -484,3 +484,15 @@ input, select, textarea { font: inherit; }
   .footer .socials-footer .social:hover svg { transform: scale(1.2) rotate(-10deg); }
 }
 @media (prefers-reduced-motion: reduce) { .footer .socials-footer .social, .footer .socials-footer .social svg { transition: none; } .footer .socials-footer .social:hover, .footer .socials-footer .social:hover svg { transform: none; } }
+
+/* side social buttons: slide in from the edge, grow, and show their name when pointed at */
+.side-social a { position: relative; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s, color .3s, box-shadow .35s; }
+.side-social a svg { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.side-social a::before { content: attr(data-label); position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(8px, -50%); padding: .3em .75em; border-radius: 999px; background: var(--navy); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, .2); opacity: 0; pointer-events: none; transition: opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) {
+  .side-social a:hover { transform: translateX(-6px) scale(1.15); background: var(--gold); color: var(--navy); box-shadow: 0 10px 24px rgba(0, 0, 0, .3); }
+  .side-social a.wa:hover { background: #1ebe5a; color: #fff; }
+  .side-social a:hover svg { transform: rotate(-12deg); }
+  .side-social a:hover::before { opacity: 1; transform: translate(0, -50%); }
+}
+@media (prefers-reduced-motion: reduce) { .side-social a, .side-social a svg, .side-social a::before { transition: none; } .side-social a:hover, .side-social a:hover svg { transform: none; } }
