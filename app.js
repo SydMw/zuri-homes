@@ -558,13 +558,13 @@
         <button type="button" class="mini-btn" data-copy="${esc(SITE.email)}">Copy email</button>
       </span>`;
     const socials = [
-      { name: "TikTok", url: SITE.tiktok, icon: '<path d="M16 3c.3 2.4 1.9 4 4.3 4.2v3.4c-1.6 0-3-.5-4.3-1.3v6.4A6.3 6.3 0 1 1 9.7 9.4v3.5a2.9 2.9 0 1 0 2.8 2.9V3H16z"/>' },
-      { name: "Facebook", url: SITE.facebook, icon: '<path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/>' },
+      { name: "TikTok", url: SITE.tiktok, handle: SITE.tiktokHandle, icon: '<path d="M16 3c.3 2.4 1.9 4 4.3 4.2v3.4c-1.6 0-3-.5-4.3-1.3v6.4A6.3 6.3 0 1 1 9.7 9.4v3.5a2.9 2.9 0 1 0 2.8 2.9V3H16z"/>' },
+      { name: "Facebook", url: SITE.facebook, handle: SITE.facebookHandle, icon: '<path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/>' },
     ].filter((x) => x.url);
     $$(".socials").forEach((el) => {
-      el.innerHTML = socials.map((x) => `<a class="social" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${x.name}: @${esc(SITE.socialHandle)}" title="${x.name}: @${esc(SITE.socialHandle)}">
+      el.innerHTML = socials.map((x) => `<a class="social" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${x.name}: @${esc(x.handle || SITE.socialHandle)}" title="${x.name}: @${esc(x.handle || SITE.socialHandle)}">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${x.icon}</svg>
-        <span>${x.name} <b>@${esc(SITE.socialHandle)}</b></span></a>`).join("");
+        <span>${x.name} <b>@${esc(x.handle || SITE.socialHandle)}</b></span></a>`).join("");
     });
     $("#sideSocial").innerHTML = [
       { name: "WhatsApp", url: waLink(`Hello ${SITE.name}, I have a question about staying in Voi.`), icon: WA_ICON, cls: "wa" },

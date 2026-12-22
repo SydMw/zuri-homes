@@ -15,8 +15,9 @@ const SITE = {
   phone2Display: "0701 787 024",
   phone2WhatsApp: true, // 0701 787 024 is also on WhatsApp
   email: "zurihomesbnb26@gmail.com",
-  socialHandle: "zurihomesbnb", // same name on TikTok and Facebook
-  tiktok: "https://www.tiktok.com/@zurihomesbnb",
+  socialHandle: "zurihomesbnb", // Facebook name (shown on the site)
+  tiktok: "https://www.tiktok.com/@zurihomes.airbnb",
+  tiktokHandle: "zurihomes.airbnb",
   facebook: "https://www.facebook.com/zurihomesbnb",
   location: "Voi, along the Nairobi to Mombasa highway",
   // Apartment photos that fade and slowly zoom behind the heading at the top of the page.
