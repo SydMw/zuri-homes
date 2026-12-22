@@ -555,3 +555,14 @@ input, select, textarea { font: inherit; }
 }
 .footer .brand-name { transition: color .3s; }
 @media (prefers-reduced-motion: reduce) { .footer-cols p > a, .footer-cols p > .link-plain, .footer .brand { transition: none; } .footer-cols p > a:hover, .footer-cols p > .link-plain:hover, .footer .brand:hover { transform: none; } }
+
+/* about us photos: drift apart, frame shifts, and the photo under the pointer comes forward */
+.ap-main, .ap-small, .about-photos::before { transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s, filter .6s; }
+@media (hover: hover) {
+  .about-photos:hover::before { transform: translate(-10px, -10px); }
+  .about-photos:hover .ap-main { transform: translate(-6px, -8px); box-shadow: 0 26px 50px rgba(11, 35, 64, .2); }
+  .about-photos:hover .ap-small { transform: translate(10px, 8px) rotate(2deg); box-shadow: 0 26px 50px rgba(11, 35, 64, .25); }
+  .about-photos .ap-main:hover { transform: translate(-6px, -8px) scale(1.03); filter: saturate(1.1); }
+  .about-photos .ap-small:hover { transform: translate(10px, 8px) rotate(0) scale(1.1); filter: saturate(1.1); z-index: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .ap-main, .ap-small, .about-photos::before { transition: none; } .about-photos:hover .ap-main, .about-photos:hover .ap-small, .about-photos:hover::before { transform: none; } }
