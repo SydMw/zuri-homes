@@ -521,3 +521,21 @@ input, select, textarea { font: inherit; }
 }
 .btn:not(:disabled):active { transform: translateY(0) scale(.97); transition-duration: .1s; }
 @media (prefers-reduced-motion: reduce) { .btn, .ask-price { transition: none; } .btn:hover, .listing:hover .ask-price { transform: none; } .btn::after { display: none; } }
+
+/* nav links: lift and a gold line grows underneath when pointed at */
+.nav-links a { position: relative; display: inline-block; transition: color .3s, transform .3s cubic-bezier(.2,.8,.2,1); }
+.nav-links a::after { content: ""; position: absolute; left: 50%; right: 50%; bottom: -6px; height: 2px; border-radius: 2px; background: var(--gold); transition: left .35s cubic-bezier(.2,.8,.2,1), right .35s cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) and (min-width: 761px) {
+  .nav-links a:hover { transform: translateY(-2px); color: var(--clay); }
+  .nav-links a:hover::after { left: 0; right: 0; }
+}
+/* in the phone/tablet drop-down menu the links slide right instead */
+@media (max-width: 760px) {
+  .nav-links a::after { display: none; }
+  .nav-links a { display: block; }
+}
+@media (hover: hover) and (max-width: 760px) {
+  .nav-links a:hover { transform: translateX(8px); color: var(--clay); }
+}
+@media (prefers-reduced-motion: reduce) { .nav-links a, .nav-links a::after { transition: none; } .nav-links a:hover { transform: none; } }
+.nav-links a[hidden] { display: none; }
