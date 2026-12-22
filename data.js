@@ -107,6 +107,7 @@ const NEARBY = [
 const REVIEWS = [];
 
 const FAQS = [
+  { q: "Is Zuri Homes an Airbnb in Voi?", a: "We offer the kind of stay people mean by an Airbnb: a furnished apartment of your own for a short stay. We are an independent business, so you book directly with us on WhatsApp." },
   { q: "How do I book?", a: "Pick your apartment and dates on this site and send the request. It opens WhatsApp with your details filled in. We confirm the dates and send you the M-Pesa payment details." },
   { q: "Where are you?", a: "In Voi, along the Nairobi to Mombasa highway, near Java House and ArtCaffe." },
   { q: "Is there parking and security?", a: "Yes. All our apartments have parking and security." },

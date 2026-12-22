@@ -117,7 +117,7 @@
   // real photo if the listing has one, otherwise a drawn stand-in
   const photoCount = (l) => (l.photos && l.photos.length) || 3;
   function media(l, i = 0, eager = false) {
-    if (l.photos && l.photos[i]) return `<img src="${esc(l.photos[i])}" alt="${esc(l.name)}, photo ${i + 1}" ${eager ? "" : 'loading="lazy"'}>`;
+    if (l.photos && l.photos[i]) return `<img src="${esc(l.photos[i])}" alt="${esc(l.name)} in Voi, photo ${i + 1}" ${eager ? "" : 'loading="lazy"'}>`;
     return art(l, i % 3);
   }
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
