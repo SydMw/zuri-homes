@@ -473,3 +473,14 @@ input, select, textarea { font: inherit; }
   #contactForm button[type="submit"]:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(11, 35, 64, .25); }
 }
 @media (prefers-reduced-motion: reduce) { #contactForm, #contactForm button[type="submit"] { transition: none; } #contactForm:hover, #contactForm:focus-within { transform: none; } }
+
+/* footer social buttons: slide, fill with gold and the icon pops when pointed at */
+.footer .socials-footer .social { transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s, color .3s, border-color .3s, box-shadow .35s; }
+.footer .socials-footer .social svg { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.footer .socials-footer .social b { transition: color .3s; }
+@media (hover: hover) {
+  .footer .socials-footer .social:hover { transform: translateX(6px) translateY(-2px); background: var(--gold); border-color: var(--gold); color: var(--navy); box-shadow: 0 10px 22px rgba(0, 0, 0, .35); }
+  .footer .socials-footer .social:hover b { color: var(--navy); }
+  .footer .socials-footer .social:hover svg { transform: scale(1.2) rotate(-10deg); }
+}
+@media (prefers-reduced-motion: reduce) { .footer .socials-footer .social, .footer .socials-footer .social svg { transition: none; } .footer .socials-footer .social:hover, .footer .socials-footer .social:hover svg { transform: none; } }
