@@ -20,6 +20,9 @@ const SITE = {
   facebook: "https://www.facebook.com/profile.php?id=61597593854044",
   facebookName: "Zuri Homes", // the page has no @username, so the site shows this name
   location: "Voi, along the Nairobi to Mombasa highway",
+  // map pin: 3°23'56.0"S 38°32'55.8"E
+  mapLat: -3.398889,
+  mapLng: 38.548833,
   // Apartment photos that fade and slowly zoom behind the heading at the top of the page.
   // Keep nearby places (SGR, Tsavo, Java) out of this list.
   heroImages: [

@@ -50,6 +50,8 @@
       "addressRegion": "Taita Taveta County",
       "addressCountry": "KE"
     },
+    "geo": { "@type": "GeoCoordinates", "latitude": -3.398889, "longitude": 38.548833 },
+    "hasMap": "https://www.google.com/maps?q=-3.398889,38.548833",
     "amenityFeature": [
       { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Parking", "value": true },
@@ -61,7 +63,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=35">
 </head>
 <body>
 
@@ -237,6 +239,18 @@
         <button class="btn btn-primary" type="submit">Send on WhatsApp</button>
       </form>
     </div>
+    <div class="container">
+      <div class="map-card" id="mapCard" hidden>
+        <iframe id="mapFrame" title="Map showing where Zuri Homes is in Voi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-info">
+          <div>
+            <strong>Find us in Voi</strong>
+            <span id="mapAddress"></span>
+          </div>
+          <a class="btn btn-primary" id="mapDirections" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -287,7 +301,7 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="data.js?v=34"></script>
-<script src="app.js?v=34"></script>
+<script src="data.js?v=35"></script>
+<script src="app.js?v=35"></script>
 </body>
 </html>

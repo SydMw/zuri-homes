@@ -571,6 +571,16 @@
       ...socials,
     ].map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener" class="${x.cls || ""}" aria-label="${x.name}" data-label="${x.name}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${x.icon}</svg></a>`).join("");
     $("#contactLocation").textContent = SITE.location;
+    if (SITE.mapLat && SITE.mapLng) {
+      const pin = `${SITE.mapLat},${SITE.mapLng}`;
+      const directions = `https://www.google.com/maps/dir/?api=1&destination=${pin}`;
+      $("#mapFrame").src = `https://maps.google.com/maps?q=${pin}&z=16&output=embed`;
+      $("#mapDirections").href = directions;
+      $("#mapAddress").textContent = SITE.location;
+      $("#mapCard").hidden = false;
+      $("#contactLocation").innerHTML = `<span class="contact-value">${esc(SITE.location)}</span>
+        <span class="contact-actions"><a class="mini-btn" href="${directions}" target="_blank" rel="noopener">Get directions</a><a class="mini-btn" href="#mapCard">See map</a></span>`;
+    }
     $("#waFloat").href = waLink(`Hello ${SITE.name}, I have a question about staying in Voi.`);
     $("#year").textContent = new Date().getFullYear();
     $("#savedCount").textContent = state.saved.size;
