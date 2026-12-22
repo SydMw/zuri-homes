@@ -548,6 +548,8 @@
       </span>`;
       $("#footPhone2").innerHTML = touch
         ? `<a href="tel:+${SITE.phone2}">${esc(SITE.phone2Display)}</a>`
+        : SITE.phone2WhatsApp
+        ? `<a href="https://wa.me/${SITE.phone2}?text=${encodeURIComponent(`Hello ${SITE.name}, I have a question about staying in Voi.`)}" target="_blank" rel="noopener">${esc(SITE.phone2Display)}</a>`
         : `<button type="button" class="link-plain" data-copy="${esc(SITE.phone2Display)}" title="Copy number">${esc(SITE.phone2Display)}</button>`;
     }
     $("#contactEmail").innerHTML = `<span class="contact-value">${esc(SITE.email)}</span>

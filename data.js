@@ -10,10 +10,10 @@ const SITE = {
   tagline: "Home of comfort and peace",
   whatsapp: "254142077333", // 0142 077 333 in international form, no + or spaces
   phoneDisplay: "0142 077 333",
-  // second number: calls only. Bookings and WhatsApp stay on the number above.
+  // second number: calls and WhatsApp. Booking requests still go to the number above.
   phone2: "254701787024",
   phone2Display: "0701 787 024",
-  phone2WhatsApp: false, // set to true if 0701 787 024 is also on WhatsApp
+  phone2WhatsApp: true, // 0701 787 024 is also on WhatsApp
   email: "zurihomesbnb26@gmail.com",
   socialHandle: "zurihomesbnb", // same name on TikTok and Facebook
   tiktok: "https://www.tiktok.com/@zurihomesbnb",
