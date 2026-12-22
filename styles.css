@@ -594,3 +594,11 @@ input, select, textarea { font: inherit; }
   .nav .brand:hover .brand-tag { transform: translateX(4px); color: var(--navy); }
 }
 @media (prefers-reduced-motion: reduce) { .nav .brand-logo, .nav .brand-name, .nav .brand-tag { transition: none; } .nav .brand:hover .brand-logo, .nav .brand:hover .brand-tag { transform: none; } }
+
+/* contact actions: plain text links instead of oval buttons */
+.contact-actions { gap: 0; margin-top: .25rem; align-items: center; }
+.mini-btn { border: 0; background: none; border-radius: 0; padding: .35em 0; font-size: .88rem; font-weight: 600; color: var(--clay); cursor: pointer; font-family: inherit;
+  text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: color .25s, text-decoration-color .25s; }
+.mini-btn:hover { background: none; color: var(--navy); text-decoration-color: var(--gold); }
+.contact-actions .mini-btn + .mini-btn::before { content: "\00B7"; display: inline-block; margin: 0 .6em; color: var(--muted); text-decoration: none; }
+.mini-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
