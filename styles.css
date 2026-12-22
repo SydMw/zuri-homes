@@ -496,3 +496,14 @@ input, select, textarea { font: inherit; }
   .side-social a:hover::before { opacity: 1; transform: translate(0, -50%); }
 }
 @media (prefers-reduced-motion: reduce) { .side-social a, .side-social a svg, .side-social a::before { transition: none; } .side-social a:hover, .side-social a:hover svg { transform: none; } }
+
+/* contact section social buttons: same gold slide as the footer ones */
+#contactSocial .social { transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s, color .3s, box-shadow .35s; }
+#contactSocial .social svg { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+#contactSocial .social b { transition: color .3s; }
+@media (hover: hover) {
+  #contactSocial .social:hover { transform: translateY(-4px); background: var(--gold); color: var(--navy); box-shadow: 0 12px 24px rgba(11, 35, 64, .22); }
+  #contactSocial .social:hover b { color: var(--navy); }
+  #contactSocial .social:hover svg { transform: scale(1.2) rotate(-10deg); }
+}
+@media (prefers-reduced-motion: reduce) { #contactSocial .social, #contactSocial .social svg { transition: none; } #contactSocial .social:hover, #contactSocial .social:hover svg { transform: none; } }
