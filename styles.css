@@ -539,3 +539,19 @@ input, select, textarea { font: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-links a, .nav-links a::after { transition: none; } .nav-links a:hover { transform: none; } }
 .nav-links a[hidden] { display: none; }
+
+/* footer links (phones, email, brand): slide right, turn gold and underline when pointed at */
+.footer-cols p > a, .footer-cols p > .link-plain, .footer .brand {
+  display: inline-block;
+  background-image: linear-gradient(var(--gold), var(--gold)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 2px;
+  padding-bottom: 2px;
+  transition: color .3s, transform .35s cubic-bezier(.2,.8,.2,1), background-size .4s cubic-bezier(.2,.8,.2,1);
+}
+.footer .brand { background-image: none; }
+@media (hover: hover) {
+  .footer-cols p > a:hover, .footer-cols p > .link-plain:hover { transform: translateX(6px); color: var(--gold); background-size: 100% 2px; }
+  .footer .brand:hover { transform: translateY(-3px); }
+  .footer .brand:hover .brand-name { color: var(--gold); }
+}
+.footer .brand-name { transition: color .3s; }
+@media (prefers-reduced-motion: reduce) { .footer-cols p > a, .footer-cols p > .link-plain, .footer .brand { transition: none; } .footer-cols p > a:hover, .footer-cols p > .link-plain:hover, .footer .brand:hover { transform: none; } }
