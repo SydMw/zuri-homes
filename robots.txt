@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zurihomes.co.ke/sitemap.xml
