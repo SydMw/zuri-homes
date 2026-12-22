@@ -583,3 +583,14 @@ input, select, textarea { font: inherit; }
   .about-text > .eyebrow:has(+ h2:hover), .contact-grid > div > .eyebrow:has(+ h2:hover) { letter-spacing: .24em; }
 }
 @media (prefers-reduced-motion: reduce) { .ornament, .section-head.center h2, .about-text > h2, .contact-grid > div > h2, .eyebrow { transition: none; } .section-head.center:hover .ornament, .section-head.center:hover h2, .about-text > h2:hover, .contact-grid > div > h2:hover { transform: none; } }
+
+/* top bar logo: emblem bounces and tilts, name spreads, tagline slides when pointed at */
+.nav .brand-logo { transition: transform .55s cubic-bezier(.3,1.6,.5,1), filter .4s; }
+.nav .brand-name { transition: letter-spacing .45s cubic-bezier(.2,.8,.2,1), color .3s; }
+.nav .brand-tag { transition: transform .45s cubic-bezier(.2,.8,.2,1), color .3s; }
+@media (hover: hover) {
+  .nav .brand:hover .brand-logo { transform: rotate(-8deg) scale(1.12); filter: drop-shadow(0 6px 10px rgba(201, 161, 63, .45)); }
+  .nav .brand:hover .brand-name { letter-spacing: .12em; color: var(--clay); }
+  .nav .brand:hover .brand-tag { transform: translateX(4px); color: var(--navy); }
+}
+@media (prefers-reduced-motion: reduce) { .nav .brand-logo, .nav .brand-name, .nav .brand-tag { transition: none; } .nav .brand:hover .brand-logo, .nav .brand:hover .brand-tag { transform: none; } }
