@@ -566,3 +566,20 @@ input, select, textarea { font: inherit; }
   .about-photos .ap-small:hover { transform: translate(10px, 8px) rotate(0) scale(1.1); filter: saturate(1.1); z-index: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .ap-main, .ap-small, .about-photos::before { transition: none; } .about-photos:hover .ap-main, .about-photos:hover .ap-small, .about-photos:hover::before { transform: none; } }
+
+/* section headings: roof mark hops, small label spreads, heading lifts and a gold line grows */
+.section-head.center h2, .about-text > h2, .contact-grid > div > h2 { position: relative; display: inline-block; transition: transform .4s cubic-bezier(.2,.8,.2,1), color .3s; }
+.section-head.center h2::after, .about-text > h2::after, .contact-grid > div > h2::after { content: ""; position: absolute; left: 50%; right: 50%; bottom: -8px; height: 2px; border-radius: 2px; background: var(--gold); transition: left .45s cubic-bezier(.2,.8,.2,1), right .45s cubic-bezier(.2,.8,.2,1); }
+.about-text > h2::after, .contact-grid > div > h2::after { left: 0; right: 100%; }
+.section-head.center .eyebrow, .about-text > .eyebrow, .contact-grid > div > .eyebrow { transition: letter-spacing .4s cubic-bezier(.2,.8,.2,1), color .3s; }
+.ornament { transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+@media (hover: hover) {
+  .section-head.center:hover .ornament { transform: translateY(-6px) scale(1.15); }
+  .section-head.center:hover .eyebrow { letter-spacing: .24em; }
+  .section-head.center:hover h2 { transform: translateY(-3px); }
+  .section-head.center:hover h2::after { left: 20%; right: 20%; }
+  .about-text > h2:hover, .contact-grid > div > h2:hover { transform: translateY(-3px); }
+  .about-text > h2:hover::after, .contact-grid > div > h2:hover::after { right: 40%; }
+  .about-text > .eyebrow:has(+ h2:hover), .contact-grid > div > .eyebrow:has(+ h2:hover) { letter-spacing: .24em; }
+}
+@media (prefers-reduced-motion: reduce) { .ornament, .section-head.center h2, .about-text > h2, .contact-grid > div > h2, .eyebrow { transition: none; } .section-head.center:hover .ornament, .section-head.center:hover h2, .about-text > h2:hover, .contact-grid > div > h2:hover { transform: none; } }
