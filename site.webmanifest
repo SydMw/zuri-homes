@@ -1,0 +1,15 @@
+{
+  "name": "Zuri Homes",
+  "short_name": "Zuri Homes",
+  "description": "Short stay apartments in Voi, near the SGR and Tsavo National Park.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f5e6",
+  "theme_color": "#0b2340",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
