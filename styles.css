@@ -463,3 +463,13 @@ input, select, textarea { font: inherit; }
 
 /* phones have no hover: drop the hover padding so the cards fit the screen */
 @media (hover: none), (max-width: 600px) { .feature { padding: 0; margin: 0; } }
+
+/* contact form: lifts with a gold edge when pointed at, and stays up while typing */
+#contactForm { border-top: 4px solid transparent; transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, border-color .4s; }
+#contactForm button[type="submit"] { transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+#contactForm:focus-within { border-top-color: var(--gold); }
+@media (hover: hover) {
+  #contactForm:hover, #contactForm:focus-within { transform: translateY(-8px); border-top-color: var(--gold); box-shadow: 0 24px 48px rgba(11, 35, 64, .16); }
+  #contactForm button[type="submit"]:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(11, 35, 64, .25); }
+}
+@media (prefers-reduced-motion: reduce) { #contactForm, #contactForm button[type="submit"] { transition: none; } #contactForm:hover, #contactForm:focus-within { transform: none; } }
