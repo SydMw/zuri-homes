@@ -460,3 +460,6 @@ input, select, textarea { font: inherit; }
   .faq details:hover summary::after { transform: rotate(90deg) scale(1.15); }
 }
 @media (prefers-reduced-motion: reduce) { .faq details, .faq summary::after { transition: none; } .faq details:hover { transform: none; } }
+
+/* phones have no hover: drop the hover padding so the cards fit the screen */
+@media (hover: none), (max-width: 600px) { .feature { padding: 0; margin: 0; } }

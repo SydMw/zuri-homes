@@ -536,6 +536,20 @@
         <a class="mini-btn" href="${waLink(`Hello ${SITE.name}, I have a question about staying in Voi.`)}" target="_blank" rel="noopener">WhatsApp</a>
         <button type="button" class="mini-btn" data-copy="${esc(SITE.phoneDisplay)}">Copy number</button>
       </span>`;
+    if (SITE.phone2) {
+      const wa2 = SITE.phone2WhatsApp ? `<a class="mini-btn" href="https://wa.me/${SITE.phone2}?text=${encodeURIComponent(`Hello ${SITE.name}, I have a question about staying in Voi.`)}" target="_blank" rel="noopener">WhatsApp</a>` : "";
+      $("#contactPhone2Row").hidden = false;
+      $("#contactPhone2Row strong").textContent = SITE.phone2WhatsApp ? "Call or WhatsApp" : "Also call";
+      $("#contactPhone2").innerHTML = `<span class="contact-value">${esc(SITE.phone2Display)}</span>
+      <span class="contact-actions">
+        ${touch ? `<a class="mini-btn" href="tel:+${SITE.phone2}">Call</a>` : ""}
+        ${wa2}
+        <button type="button" class="mini-btn" data-copy="${esc(SITE.phone2Display)}">Copy number</button>
+      </span>`;
+      $("#footPhone2").innerHTML = touch
+        ? `<a href="tel:+${SITE.phone2}">${esc(SITE.phone2Display)}</a>`
+        : `<button type="button" class="link-plain" data-copy="${esc(SITE.phone2Display)}" title="Copy number">${esc(SITE.phone2Display)}</button>`;
+    }
     $("#contactEmail").innerHTML = `<span class="contact-value">${esc(SITE.email)}</span>
       <span class="contact-actions">
         <a class="mini-btn" href="${touch ? `mailto:${esc(SITE.email)}?subject=${encodeURIComponent("Booking enquiry")}` : esc(gmail)}" ${touch ? "" : 'target="_blank" rel="noopener"'}>Send email</a>
