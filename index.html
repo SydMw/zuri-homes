@@ -10,6 +10,7 @@
   <!-- browser tab and home screen icons -->
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#0b2340">
@@ -29,6 +30,17 @@
   <meta name="twitter:title" content="Zuri Homes | Short stay apartments in Voi">
   <meta name="twitter:description" content="Studio, one bedroom and two bedroom apartments for short stays in Voi, on the Nairobi to Mombasa highway. Near the SGR and Tsavo National Park. Book on WhatsApp.">
   <meta name="twitter:image" content="https://zurihomes.co.ke/photos/share-preview.jpg">
+
+  <!-- site name for Google search results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Zuri Homes",
+    "alternateName": ["Zuri Homes Voi", "zurihomes.co.ke"],
+    "url": "https://zurihomes.co.ke/"
+  }
+  </script>
 
   <!-- business details for Google -->
   <script type="application/ld+json">
@@ -63,7 +75,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=37">
 </head>
 <body>
 
@@ -221,11 +233,11 @@
         <p class="eyebrow">Book with us today</p>
         <h2>Contact us for reservations and queries</h2>
         <ul class="contact-list">
-          <li><strong>Call or WhatsApp</strong><span id="contactPhone"></span></li>
-          <li id="contactPhone2Row" hidden><strong>Also call</strong><span id="contactPhone2"></span></li>
-          <li><strong>Email</strong><span id="contactEmail"></span></li>
-          <li><strong>Follow us</strong><div class="socials" id="contactSocial"></div></li>
-          <li><strong>Location</strong><span id="contactLocation"></span></li>
+          <li><strong>Call or WhatsApp</strong> <span id="contactPhone"></span></li>
+          <li id="contactPhone2Row" hidden><strong>Also call</strong> <span id="contactPhone2"></span></li>
+          <li><strong>Email</strong> <span id="contactEmail"></span></li>
+          <li><strong>Follow us</strong> <div class="socials" id="contactSocial"></div></li>
+          <li><strong>Location</strong> <span id="contactLocation"></span></li>
         </ul>
         <div class="my-requests" id="myRequests" hidden>
           <h3>Your booking requests</h3>
@@ -301,7 +313,7 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="data.js?v=36"></script>
-<script src="app.js?v=36"></script>
+<script src="data.js?v=37"></script>
+<script src="app.js?v=37"></script>
 </body>
 </html>
