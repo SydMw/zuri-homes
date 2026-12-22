@@ -14,7 +14,7 @@ const SITE = {
   phone2: "254701787024",
   phone2Display: "0701 787 024",
   phone2WhatsApp: true, // 0701 787 024 is also on WhatsApp
-  email: "zurihomesbnb26@gmail.com",
+  email: "zurihomesbnb@gmail.com",
   tiktok: "https://www.tiktok.com/@zurihomes.airbnb",
   tiktokHandle: "zurihomes.airbnb",
   facebook: "https://www.facebook.com/profile.php?id=61597593854044",
