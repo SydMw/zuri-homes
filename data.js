@@ -38,8 +38,9 @@ const SITE = {
   showPrices: false,
   usdRate: 129, // 1 USD in KES, used by the currency switch
   depositPercent: 50, // PLACEHOLDER: confirm with the owner
-  checkInTime: "2:00 pm", // PLACEHOLDER: confirm with the owner
-  checkOutTime: "10:30 am", // PLACEHOLDER: confirm with the owner
+  // Hidden while empty. Once the owner confirms, fill in both, for example "2:00 pm" and "10:30 am".
+  checkInTime: "",
+  checkOutTime: "",
 };
 
 // PLACEHOLDER: prices and guest numbers are guesses until the owner confirms them.

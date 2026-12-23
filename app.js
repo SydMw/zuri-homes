@@ -255,7 +255,7 @@
           <ul class="amenities">${l.amenities.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
           <h3>Good to know</h3>
           <ul class="rules">
-            <li>Check-in from ${SITE.checkInTime}, checkout by ${SITE.checkOutTime}</li>
+            ${SITE.checkInTime && SITE.checkOutTime ? `<li>Check-in from ${SITE.checkInTime}, checkout by ${SITE.checkOutTime}</li>` : ""}
             <li>Minimum stay: ${plural(l.minNights, "night")}</li>
           </ul>
           <h3>Pick your dates</h3>
