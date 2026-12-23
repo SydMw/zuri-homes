@@ -26,6 +26,10 @@ const SITE = {
   // Google Business Profile. The map, directions and review button use these.
   googlePlaceId: "ChIJt50qrMQpORgR--ks06TvmtQ",
   googleCid: "15319820573650774523",
+  // Google Maps browser key that shows the profile's reviews on this site. Empty = off.
+  // Anyone can see it, so in Google Cloud it must be limited to zurihomes.co.ke
+  // and to a small number of requests a day.
+  googleReviewsKey: "",
   // Apartment photos that fade and slowly zoom behind the heading at the top of the page.
   // Keep nearby places (SGR, Tsavo, Java) out of this list.
   heroImages: [

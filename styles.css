@@ -623,3 +623,5 @@ input, select, textarea { font: inherit; }
 .map-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
 .map-actions [hidden] { display: none; }
 @media (max-width: 600px) { .map-actions { width: 100%; justify-content: center; gap: .9rem; flex-direction: column-reverse; } }
+.review-by { display: flex; align-items: center; gap: .8rem; }
+.review-by img { border-radius: 50%; flex: none; }
