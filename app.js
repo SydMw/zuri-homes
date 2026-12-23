@@ -443,66 +443,6 @@
     </div>`;
   }
 
-  // Reviews come straight from Google each visit. Google does not allow saving
-  // copies of them, so never write them into a file or browser storage.
-  function showGoogleReviews(place) {
-    const list = place.reviews || [];
-    if (!list.length) return;
-    const safe = (u) => (/^https:\/\//.test(u || "") ? esc(u) : "");
-    const all = safe(place.googleMapsURI) || `https://www.google.com/maps?cid=${SITE.googleCid}`;
-    const count = place.userRatingCount || list.length;
-    $("#reviewSummary").innerHTML = `&#9733; ${Number(place.rating).toFixed(1)} from ${plural(count, "review")} on <a href="${all}" target="_blank" rel="noopener">Google Maps</a>
-      <br><span class="small">Shown in the order Google finds most relevant.</span>`;
-    $("#reviewTrack").innerHTML = list.map((r) => {
-      const a = r.authorAttribution || {};
-      const stars = Math.max(0, Math.min(5, Math.round(r.rating || 0)));
-      const name = esc(a.displayName || "Google user");
-      return `<figure class="review card">
-        <div class="stars" aria-label="${stars} out of 5">${"&#9733;".repeat(stars)}${"&#9734;".repeat(5 - stars)}</div>
-        <blockquote>${esc(r.text || "")}</blockquote>
-        <figcaption class="review-by">
-          ${safe(a.photoURI) ? `<img src="${safe(a.photoURI)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">` : ""}
-          <span>${safe(a.uri) ? `<a href="${safe(a.uri)}" target="_blank" rel="noopener">${name}</a>` : `<strong>${name}</strong>`}
-          <br><span class="muted small">${esc(r.relativePublishTimeDescription || "")} \u00b7 <a href="${safe(r.googleMapsURI) || all}" target="_blank" rel="noopener">Google Maps</a></span></span>
-        </figcaption>
-      </figure>`;
-    }).join("");
-    $("#reviews").hidden = false;
-    $("#navReviews").hidden = false;
-  }
-
-  async function loadGoogleReviews() {
-    try {
-      if (!window.google?.maps?.importLibrary) {
-        await new Promise((resolve, reject) => {
-          window.zuriMapsReady = resolve;
-          const s = document.createElement("script");
-          s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(SITE.googleReviewsKey)}&v=weekly&loading=async&libraries=places&callback=zuriMapsReady`;
-          s.async = true;
-          s.onerror = reject;
-          document.head.append(s);
-        });
-      }
-      const { Place } = await google.maps.importLibrary("places");
-      const place = new Place({ id: SITE.googlePlaceId });
-      await place.fetchFields({ fields: ["reviews", "rating", "userRatingCount", "googleMapsURI"] });
-      showGoogleReviews(place);
-    } catch (err) {
-      console.warn("Google reviews could not load", err); // the section just stays hidden
-    }
-  }
-
-  // Wait until the visitor scrolls near the section, to keep the number of requests low.
-  function watchForReviews() {
-    if (!SITE.googleReviewsKey || !SITE.googlePlaceId) return;
-    const before = $("#reviews").previousElementSibling;
-    if (!("IntersectionObserver" in window) || !before) { loadGoogleReviews(); return; }
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((x) => x.isIntersecting)) { io.disconnect(); loadGoogleReviews(); }
-    }, { rootMargin: "200px" });
-    io.observe(before);
-  }
-
   function renderMyRequests() {
     const reqs = store.get("requests", []);
     $("#myRequests").hidden = reqs.length === 0;
@@ -801,7 +741,6 @@
   renderStatic();
   renderListings();
   renderMyRequests();
-  watchForReviews();
   bindEvents();
 
   const shared = new URLSearchParams(location.search).get("stay");
