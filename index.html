@@ -63,7 +63,7 @@
       "addressCountry": "KE"
     },
     "geo": { "@type": "GeoCoordinates", "latitude": -3.398889, "longitude": 38.548833 },
-    "hasMap": "https://www.google.com/maps?q=-3.398889,38.548833",
+    "hasMap": "https://www.google.com/maps?cid=15319820573650774523",
     "amenityFeature": [
       { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Parking", "value": true },
@@ -75,7 +75,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=40">
+  <link rel="stylesheet" href="styles.css?v=41">
 </head>
 <body>
 
@@ -259,7 +259,10 @@
             <strong>Find us in Voi</strong>
             <span id="mapAddress"></span>
           </div>
-          <a class="btn btn-primary" id="mapDirections" target="_blank" rel="noopener">Get directions</a>
+          <div class="map-actions">
+            <a class="mini-btn" id="mapReview" target="_blank" rel="noopener" hidden>Review us on Google</a>
+            <a class="btn btn-primary" id="mapDirections" target="_blank" rel="noopener">Get directions</a>
+          </div>
         </div>
       </div>
     </div>
@@ -313,7 +316,7 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="data.js?v=40"></script>
-<script src="app.js?v=40"></script>
+<script src="data.js?v=41"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>

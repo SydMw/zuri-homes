@@ -23,6 +23,9 @@ const SITE = {
   // map pin: 3°23'56.0"S 38°32'55.8"E
   mapLat: -3.398889,
   mapLng: 38.548833,
+  // Google Business Profile. The map, directions and review button use these.
+  googlePlaceId: "ChIJt50qrMQpORgR--ks06TvmtQ",
+  googleCid: "15319820573650774523",
   // Apartment photos that fade and slowly zoom behind the heading at the top of the page.
   // Keep nearby places (SGR, Tsavo, Java) out of this list.
   heroImages: [

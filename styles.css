@@ -620,3 +620,6 @@ input, select, textarea { font: inherit; }
   .map-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(11,35,64,.16); }
 }
 @media (prefers-reduced-motion: reduce) { .map-card, .map-card:hover { transition: none; transform: none; } }
+.map-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+.map-actions [hidden] { display: none; }
+@media (max-width: 600px) { .map-actions { width: 100%; justify-content: center; gap: .9rem; flex-direction: column-reverse; } }

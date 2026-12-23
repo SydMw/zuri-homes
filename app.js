@@ -576,10 +576,14 @@
     $("#contactLocation").textContent = SITE.location;
     if (SITE.mapLat && SITE.mapLng) {
       const pin = `${SITE.mapLat},${SITE.mapLng}`;
-      const directions = `https://www.google.com/maps/dir/?api=1&destination=${pin}`;
-      $("#mapFrame").src = `https://maps.google.com/maps?q=${pin}&z=16&output=embed`;
+      const directions = `https://www.google.com/maps/dir/?api=1&destination=${pin}${SITE.googlePlaceId ? `&destination_place_id=${SITE.googlePlaceId}` : ""}`;
+      $("#mapFrame").src = `https://maps.google.com/maps?${SITE.googleCid ? `cid=${SITE.googleCid}` : `q=${pin}`}&z=16&output=embed`;
       $("#mapDirections").href = directions;
       $("#mapAddress").textContent = SITE.location;
+      if (SITE.googlePlaceId) {
+        $("#mapReview").href = `https://search.google.com/local/writereview?placeid=${SITE.googlePlaceId}`;
+        $("#mapReview").hidden = false;
+      }
       $("#mapCard").hidden = false;
       $("#contactLocation").innerHTML = `<span class="contact-value">${esc(SITE.location)}</span>
         <span class="contact-actions"><a class="mini-btn" href="${directions}" target="_blank" rel="noopener">Get directions</a><a class="mini-btn" href="#mapCard">See map</a></span>`;
