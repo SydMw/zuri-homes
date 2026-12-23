@@ -383,9 +383,12 @@
   }
 
   const normalisePhone = (raw) => {
-    const digits = raw.replace(/[\s-]/g, "").replace(/^\+/, "");
+    const clean = raw.replace(/[\s().-]/g, "").replace(/^00/, "+");
+    const digits = clean.replace(/^\+/, "");
     if (/^0[17]\d{8}$/.test(digits)) return "254" + digits.slice(1);
     if (/^254[17]\d{8}$/.test(digits)) return digits;
+    // guests from abroad: + and the country code
+    if (/^\+(?!254)[1-9]\d{7,14}$/.test(clean)) return digits;
     return null;
   };
 
@@ -398,7 +401,7 @@
     let msg = "";
     if (!booking.checkIn || !booking.checkOut) msg = "Pick your check-in and checkout dates first.";
     else if (v.name.trim().length < 3) msg = "Please enter your full name.";
-    else if (!phone) msg = "Enter a Kenyan mobile number, for example 0712 345 678.";
+    else if (!phone) msg = "Enter a phone number like 0712 345 678, or start with + and your country code.";
     if (msg) { err.textContent = msg; err.hidden = false; return; }
 
     const q = quote(l, booking.checkIn, booking.checkOut, v.guests, v.extras);
@@ -715,7 +718,7 @@
     $("#contactForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const phone = normalisePhone($("#cPhone").value);
-      if (!phone) { toast("Enter a Kenyan mobile number, for example 0712 345 678."); return; }
+      if (!phone) { toast("Enter a phone number like 0712 345 678, or start with + and your country code."); return; }
       const text = `Hello ${SITE.name}, my name is ${$("#cName").value.trim()} (+${phone}).\n\n${$("#cMsg").value.trim()}`;
       window.open(waLink(text), "_blank", "noopener");
       e.target.reset();
